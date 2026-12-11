@@ -1,26 +1,363 @@
 @import "tailwindcss";
 
+@theme {
+  /* Paleta fija de marca (se usa en el mock del teléfono y acentos) */
+  --color-morado: #2e1f5e;
+  --color-morado-soft: #584a86;
+  --color-rosa: #f4a8c7;
+  --color-rosa-soft: #fbe1ee;
+  --color-aqua: #36c6c5;
+  --color-aqua-soft: #d6f4f3;
+  --color-aqua-strong: #2fb8b7;
+  --color-lila: #f6f2fc;
+  --color-rating: #f2b84b;
+  --color-open: #1c7c46;
+
+  /* Tokens semánticos: valores del tema claro */
+  --color-page: #f6f2fc;
+  --color-surface: #ffffff;
+  --color-line: rgba(46, 31, 94, 0.12);
+  --color-ink: #2e1f5e;
+  --color-muted: #584a86;
+  --color-accent: #36c6c5;
+  --color-accent-soft: #d6f4f3;
+  --color-highlight: #f4a8c7;
+  --color-highlight-soft: #fbe1ee;
+  --color-brand: #2e1f5e;
+  --color-panel: #2e1f5e;
+  --color-panel-ink: #f6f2fc;
+  --color-glow-aqua: rgba(54, 198, 197, 0.2);
+  --color-glow-rosa: rgba(244, 168, 199, 0.3);
+  --color-dot: rgba(46, 31, 94, 0.12);
+
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-fraunces);
+
+  --animate-rise: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --shadow-button: 0 12px 26px -10px rgba(54, 198, 197, 0.95);
+  --shadow-card: 0 18px 40px -22px rgba(46, 31, 94, 0.5);
+  --shadow-card-hover: 0 28px 55px -24px rgba(46, 31, 94, 0.42);
+  --shadow-card-accent: 0 24px 50px -30px rgba(54, 198, 197, 0.8);
+  --shadow-phone: 0 30px 60px -25px rgba(46, 31, 94, 0.55);
+  --how-glow: 0.28;
+  --how-glow-hover: 0.42;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #2e1f5e;
+  --color-surface: #3a2a72;
+  --color-line: rgba(246, 242, 252, 0.14);
+  --color-ink: #f6f2fc;
+  --color-muted: rgba(246, 242, 252, 0.74);
+  --color-accent-soft: rgba(54, 198, 197, 0.16);
+  --color-highlight-soft: rgba(244, 168, 199, 0.16);
+  --color-panel: #3a2a72;
+  --color-panel-ink: #f6f2fc;
+  --color-glow-aqua: rgba(54, 198, 197, 0.1);
+  --color-glow-rosa: rgba(244, 168, 199, 0.12);
+  --color-dot: rgba(246, 242, 252, 0.08);
+  --shadow-button: 0 12px 26px -10px rgba(46, 31, 94, 0.6);
+  --shadow-card: 0 18px 40px -22px rgba(10, 6, 24, 0.6);
+  --shadow-card-hover: 0 28px 55px -20px rgba(10, 6, 24, 0.7);
+  --shadow-card-accent: 0 24px 50px -30px rgba(54, 198, 197, 0.35);
+  --shadow-phone: 0 0 0 1px rgba(244, 168, 199, 0.55),
+    0 30px 60px -20px rgba(54, 198, 197, 0.22);
+  --how-glow: 0.38;
+  --how-glow-hover: 0.55;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* Pulso del FAB de WhatsApp: 3 repeticiones y se detiene. */
+.whatsapp-fab-pulse {
+  animation: whatsapp-pulse 2.4s ease-out 3 forwards;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-highlight);
+    color: var(--color-brand);
+  }
+}
+
+/* Cambio de variante del logo y de los íconos del botón de tema. */
+.logo-light {
+  display: block;
+}
+
+.logo-dark {
+  display: none;
+}
+
+[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+.theme-icon-light {
+  display: block;
+}
+
+.theme-icon-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-dark {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-changing,
+  .theme-changing *,
+  .theme-changing *::before,
+  .theme-changing *::after {
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease,
+      fill 200ms ease,
+      stroke 200ms ease !important;
+  }
+}
+
+/* Borde de gradiente animado para las tarjetas de demos. */
+.gradient-card-gradient {
+  background-image:
+    radial-gradient(circle farthest-side at 0 100%, #36c6c5, transparent),
+    radial-gradient(circle farthest-side at 100% 0, #f4a8c7, transparent),
+    radial-gradient(circle farthest-side at 100% 100%, #36c6c5, transparent),
+    radial-gradient(circle farthest-side at 0 0, #7a5fd0, #2e1f5e);
+  background-size: 400% 400%;
+  background-position: 0% 50%;
+}
+
+@media (hover: hover) {
+  .gradient-card-animate:hover .gradient-card-gradient,
+  .gradient-card-animate:focus-within .gradient-card-gradient {
+    animation: gradient-shift 8s ease-in-out infinite;
+    will-change: background-position;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-card-animate:hover .gradient-card-gradient,
+  .gradient-card-animate:focus-within .gradient-card-gradient {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* Tarjetas de "Cómo funciona": borde y resplandor con gradiente de marca. */
+.how-step {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  border-radius: 16px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.how-step::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: 22px;
+  background-image: linear-gradient(
+    -45deg,
+    var(--color-rosa) 0%,
+    var(--color-accent) 100%
+  );
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.how-step::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -2;
+  border-radius: 22px;
+  background-image: linear-gradient(
+    -45deg,
+    var(--color-rosa) 0%,
+    var(--color-accent) 100%
+  );
+  filter: blur(20px);
+  transform: scale(0.95);
+  opacity: var(--how-glow);
+  transition: filter 0.6s ease, opacity 0.6s ease;
+}
+
+.how-step-card {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  padding: 26px;
+}
+
+.how-step-number {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background-image: linear-gradient(
+    120deg,
+    var(--color-rosa) 0%,
+    var(--color-accent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (hover: hover) {
+  .how-step:hover,
+  .how-step:focus-within {
+    transform: translateY(-4px);
+  }
+
+  .how-step:hover::before,
+  .how-step:focus-within::before {
+    transform: rotate(-90deg) scaleX(1.34) scaleY(0.77);
+  }
+
+  .how-step:hover::after,
+  .how-step:focus-within::after {
+    filter: blur(30px);
+    opacity: var(--how-glow-hover);
+  }
+}
+
+@media (hover: none) {
+  .how-step:active::after {
+    filter: blur(30px);
+    opacity: var(--how-glow-hover);
+  }
+}
+
+.how-connector {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .how-connector {
+    display: block;
+    position: absolute;
+    left: calc(100% + 6px);
+    top: 50%;
+    z-index: 2;
+    width: calc(2rem - 12px);
+    height: 1.5px;
+    transform: translateY(-50%);
+    border-radius: 9999px;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-line),
+      var(--color-accent)
+    );
+  }
+
+  .how-connector::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid var(--color-accent);
+    border-right: 1.5px solid var(--color-accent);
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-step {
+    transition: none;
+  }
+
+  .how-step:hover,
+  .how-step:focus-within {
+    transform: none;
+  }
+
+  .how-step::before {
+    transition: none;
+  }
+
+  .how-step:hover::before,
+  .how-step:focus-within::before {
+    transform: none;
+  }
+
+  .how-step:hover::after,
+  .how-step:focus-within::after {
+    filter: blur(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
