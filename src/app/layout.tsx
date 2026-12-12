@@ -19,8 +19,7 @@ const dmSans = DM_Sans({
 
 const title =
   "Ajoloteweb — Que te encuentren en Google y te escriban por WhatsApp";
-const description =
-  "Perfil de Google, reseñas, WhatsApp y página web para salones, estéticas, barberías y uñas en Tepic, Nayarit. Desde $1,900 + $299 al mes.";
+const description = site.description;
 
 const themeScript = `(function(){var stored=null;try{stored=localStorage.getItem("${themeStorageKey}");}catch(e){}var dark=stored==="dark"||(stored!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",dark?"dark":"light");})();`;
 
@@ -33,7 +32,17 @@ export const metadata: Metadata = {
   description,
   applicationName: site.name,
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "es_MX",

@@ -28,14 +28,26 @@ export type HowItWorksStep = {
   icon: HowItWorksIcon;
 };
 
+export type Faq = {
+  question: string;
+  answer: string;
+};
+
 /** Cambios pequeños incluidos cada mes (decisión del dueño). */
 const monthlyAdjustments = 2;
+
+/** Texto de tiempo de entrega usado en "Cómo funciona" y preguntas. */
+const firstWeekLabel = "la primera semana";
 
 export const site = {
   name: "Ajoloteweb",
   city: "Tepic, Nayarit",
 
-  /** Cambia por tu dominio real cuando esté publicado. */
+  /** Descripción base para SEO y datos estructurados. */
+  description:
+    "Perfil de Google, reseñas, WhatsApp y página web para salones, estéticas, barberías y uñas en Tepic, Nayarit. Desde $1,900 + $299 al mes.",
+
+  /** Dominio final del sitio. */
   siteUrl: "https://ajoloteweb.com",
 
   /** Número de WhatsApp con lada de país, sin signos ni espacios (52 + 10 dígitos). */
@@ -125,7 +137,40 @@ export const site = {
   ],
 
   /** Texto de tiempo de entrega usado en "Cómo funciona". */
-  firstWeekLabel: "la primera semana",
+  firstWeekLabel,
+
+  /** Preguntas frecuentes (sección + schema FAQPage). */
+  faqs: [
+    {
+      question: "¿Me garantizas salir en los primeros lugares de Google?",
+      answer:
+        "No. Lo que hago es dejar tu perfil completo y optimizado para que la gente te encuentre y pueda dejarte reseñas con facilidad. El orden depende de Google y de tu zona.",
+    },
+    {
+      question: "¿Cuánto tarda?",
+      answer: `Normalmente ${firstWeekLabel}, una vez que tengo tus datos y fotos. Si falta algo, te digo qué es.`,
+    },
+    {
+      question: "¿Qué necesito para empezar?",
+      answer:
+        "Nombre del negocio, horarios, fotos y un número de WhatsApp. Si todavía no tienes perfil de Google, te ayudo a crearlo.",
+    },
+    {
+      question: "¿Trabajas solo en Tepic?",
+      answer:
+        "El servicio está pensado para Tepic y alrededores. También puedo atender negocios de otras ciudades en línea.",
+    },
+    {
+      question: "¿Qué incluye la mensualidad?",
+      answer:
+        `Hosting y dominio, hasta ${monthlyAdjustments} ajustes pequeños al mes, un reporte de vistas, llamadas y mensajes del perfil, y soporte por WhatsApp.`,
+    },
+    {
+      question: "¿Cómo empiezo?",
+      answer:
+        "Mándame un WhatsApp con el mensaje que ya viene escrito y vemos tu caso.",
+    },
+  ] as Faq[],
 
   /** Pasos de "Cómo funciona". */
   howItWorks: {
