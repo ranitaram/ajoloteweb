@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/config/site";
 import { themeColors, themeStorageKey } from "@/config/theme";
 import { FloatingThemeToggle } from "@/components/ThemeToggle";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -79,6 +80,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-page font-sans text-ink">
+        {site.gtmId && process.env.NEXT_PUBLIC_VERCEL_ENV !== "preview"
+          ? <GoogleTagManager gtmId={site.gtmId} />
+          : null}
         {children}
         <FloatingThemeToggle />
       </body>

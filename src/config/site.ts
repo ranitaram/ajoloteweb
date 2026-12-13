@@ -55,6 +55,9 @@ export const site = {
   whatsappMessage:
     "Hola, vi Ajoloteweb y quiero que me encuentren en Google. ¿Me cuentan más?",
 
+  /** ID del contenedor Google Tag Manager (formato GTM-XXXXXXXX). */
+  gtmId: "GTM-KBF49W25",
+
   /** Globo de ayuda del botón flotante de WhatsApp. */
   whatsappFab: {
     label: "¿Te ayudo a que te encuentren?",
