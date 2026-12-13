@@ -79,6 +79,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-page font-sans text-ink">
+                              <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KBF49W25"></script>
+                              <script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
         {children}
         <FloatingThemeToggle />
       </body>
