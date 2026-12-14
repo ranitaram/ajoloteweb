@@ -223,8 +223,8 @@ export const site = {
     {
       title: "Salón de uñas",
       niche: "Salón de uñas",
-      url: "",
-      isLive: false,
+      url: "https://demo-salon-unas.veraramses1234.workers.dev/",
+      isLive: true,
       includes: ["Galería", "Servicios", "WhatsApp"],
     },
     {
