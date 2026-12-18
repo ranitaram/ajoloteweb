@@ -231,8 +231,9 @@ export const site = {
     {
       title: "Barbería",
       niche: "Barbería",
-      url: "",
-      isLive: false,
+      url: "https://salon-barberia.veraramses1234.workers.dev/",
+      isLive: true,
+      images: { desktop: "/image/demo/salon-barberia.png" },
       includes: ["Galería", "Servicios", "WhatsApp"],
     },
   ] as Demo[],
